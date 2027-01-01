@@ -1,0 +1,20 @@
+---
+import '@fontsource-variable/bodoni-moda';
+import '@fontsource-variable/instrument-sans';
+import '../style.css';
+const { title, about } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={about} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={about} />
+    <meta name="theme-color" content="#0b0d0c" />
+    <link rel="icon" href="/eye.svg" type="image/svg+xml" />
+  </head>
+  <body><slot /></body>
+</html>

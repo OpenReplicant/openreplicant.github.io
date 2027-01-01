@@ -1,117 +1,88 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import substrate from '../img/substrate.png';
+import graphboard from '../img/graphboard.jpg';
+const hub = 'https://github.com/OpenReplicant';
+// the levels an event goes down in Cascode, cheapest first
+const levels = [
+  ['Seen before', 'the same input gets the same answer'],
+  ['Rules', 'that you write'],
+  ['The nearest case', 'from answers it was taught'],
+  ['Skills', 'decision trees a person has reviewed'],
+  ['Your own function', 'if you give it one'],
+  ['The language model', 'thinks it through, with tools'],
+];
 ---
-
-<BaseLayout title="Home | Open Replicant">
-  <section class="hero">
-    <div class="splash">
-      <div class="orb orb--a" aria-hidden="true"></div>
-      <div class="orb orb--b" aria-hidden="true"></div>
-    </div>
-    <div class="hero__content">
-      <span class="badge badge--open-source">Open source · Apache-2.0</span>
+<Page title="Open Replicant" about="Open source parts for artificial beings that remember, act and improve, on your own machine.">
+  <header class="hero">
+    <canvas id="eye" aria-hidden="true"></canvas>
+    <nav aria-label="Main">
+      <a href="#parts">The parts</a><a href="/research/">Research</a><a href={hub}>GitHub</a>
+    </nav>
+    <div class="say">
       <h1>Open Replicant</h1>
-      <p class="hero__tagline">
-        We map how a business and its systems actually work, find where they
-        lose money and time, and turn each finding into a project with a
-        target and a measure. Every change is checked by Morphogen, a judge the
-        optimiser cannot edit, on cases it never saw.
-      </p>
-      <div class="btn-row">
-        <a href="/services/" class="btn btn--large">Mapping for your business</a>
-        <a href="https://github.com/OpenReplicant/Morphogen/blob/main/demos/fernhill/engagement/report.md" class="btn btn--outline btn--large">Read a sample report</a>
-        <a href="/contribute/" class="btn btn--ghost btn--large">Support the research</a>
+      <p>Artificial beings that remember you, act in the world and get better at it. We build the parts in the open, and they run on your own machine.</p>
+      <p class="go"><a class="main" href="#start">Start one</a><a href={hub}>See the code</a></p>
+    </div>
+  </header>
+
+  <main>
+    <section class="reflex" id="parts">
+      <div>
+        <h2>Reflex first, then thought</h2>
+        <p>You don't think about catching a glass. <b>Cascode</b> gives an agent the same habit: each event tries the quick ways first, and the language model is asked only when none of them answers. Every decision goes into a ledger.</p>
+        <p><a href={`${hub}/Cascode`}>Cascode on GitHub</a></p>
       </div>
-    </div>
-  </section>
+      <ol>{levels.map(([name, what]) => <li><b>{name}</b><span>{what}</span></li>)}</ol>
+    </section>
 
-  <section class="section">
-    <h2>What we do</h2>
-    <div class="grid">
-      <article class="card">
-        <span class="card__accent" aria-hidden="true"></span>
-        <h3>Mapping and optimisation</h3>
-        <p>
-          For small and medium businesses: your firm mapped from its own
-          documents, data and people; an opportunity report; implementation
-          projects with targets; results judged against them.
-        </p>
-        <a href="/services/" class="btn btn--ghost">The engagement</a>
-      </article>
-      <article class="card">
-        <span class="card__accent" aria-hidden="true"></span>
-        <h3>Open source tools</h3>
-        <p>
-          Everything we use on client work is on GitHub under Apache-2.0. The
-          map, the scripts and the evidence are files the client keeps.
-        </p>
-        <a href="https://github.com/OpenReplicant" class="btn btn--ghost">OpenReplicant on GitHub</a>
-      </article>
-      <article class="card">
-        <span class="card__accent" aria-hidden="true"></span>
-        <h3>Open research</h3>
-        <p>
-          Agents that learn cheap habits from their own experience, with every
-          experiment registered before it runs and the failures published too.
-          A research agent reads papers into claims, predictions and a queue of
-          tests.
-        </p>
-        <div class="btn-row" style="justify-content: flex-start;">
-          <a href="/contribute/" class="btn btn--ghost">Support it</a>
-          <a href="/research/" class="btn btn--ghost">The research site</a>
-        </div>
-      </article>
-    </div>
-  </section>
+    <section class="memory">
+      <Image src={graphboard} alt="Graphboard's page: a conversation on the left, and on the right the graph of what is known, with the part in mind lit up" widths={[480, 900, 1440]} sizes="(max-width: 900px) 100vw, 66vw" />
+      <div>
+        <h2>A memory you can look into</h2>
+        <p><b>Graphboard</b> keeps what agents know as one graph. Watch it light up as they recall, see where each fact came from, and correct what is wrong.</p>
+        <p><a href={`${hub}/Graphboard`}>Graphboard on GitHub</a></p>
+      </div>
+    </section>
 
-  <section class="section" style="padding-top: 2rem;">
-    <h2>What we build</h2>
-    <div class="grid">
-      <article class="card">
-        <span class="card__accent" aria-hidden="true"></span>
-        <h3>Morphogen</h3>
-        <p>
-          The kit: map a system or an organisation, catalogue the options for
-          each part, and optimise behind a judge the optimiser cannot edit.
-          Plain files in Backstage's catalog format; a Claude Code plugin first.
-          Version 0.10.0.
-        </p>
-        <a href="https://github.com/OpenReplicant/Morphogen" class="btn btn--ghost">Morphogen</a>
-      </article>
-      <article class="card">
-        <span class="card__accent" aria-hidden="true"></span>
-        <h3>Knowledge Kernel</h3>
-        <p>
-          Postgres made into a knowledge kernel: every fact cites its source,
-          shows how sure we are, and is reviewed by a person before it counts.
-          An optional layer above Morphogen, for search and graph traversal.
-          Version 0.1.0.
-        </p>
-        <a href="https://github.com/OpenReplicant/kernel" class="btn btn--ghost">Knowledge Kernel</a>
-      </article>
-      <article class="card">
-        <span class="card__accent" aria-hidden="true"></span>
-        <h3>Substrate</h3>
-        <p>
-          The default distribution: the Knowledge Kernel, Morphogen's plugin, a
-          configured agent harness, a model gateway and local models, brought
-          up on one machine. Preview v0.1.0-preview.1.
-        </p>
-        <a href="https://github.com/OpenReplicant/Substrate" class="btn btn--ghost">Substrate</a>
-      </article>
-      <article class="card">
-        <span class="card__accent" aria-hidden="true"></span>
-        <h3>MetaSoar</h3>
-        <p>
-          The research: a cognitive architecture built on Soar, and a handler
-          ladder that learns cheap policies for recurring situations, each one
-          judged by Morphogen before it is used.
-        </p>
-        <div class="btn-row" style="justify-content: flex-start;">
-          <a href="/research/" class="btn btn--ghost">Claims and trials</a>
-          <a href="https://github.com/OpenReplicant/MetaSoar" class="btn btn--ghost">MetaSoar</a>
-        </div>
-      </article>
-    </div>
-  </section>
-</BaseLayout>
+    <section class="better">
+      <h2>It tries to be better. You decide if it is.</h2>
+      <div>
+        <p><b>Morphogen</b> maps a system, notices a missed goal and has changes proposed. Each change is tested against what is there now, and what holds is tried once more.</p>
+        <p>What is left reaches you as a pull request with the numbers. Nothing is merged without your yes. <a href={`${hub}/Morphogen`}>Morphogen on GitHub</a></p>
+      </div>
+    </section>
+
+    <section class="start" id="start">
+      <div>
+        <h2>Bring one to life tonight</h2>
+        <p><b>Substrate</b> joins the parts into a system you can run: an assistant with a memory, and room for agents of your own. Use a model you already serve, a hosted one, or a file on your NVIDIA card.</p>
+        <pre tabindex="0"><code>git clone https://github.com/OpenReplicant/Substrate
+cd Substrate
+scripts/setup.sh
+scripts/up.sh</code></pre>
+        <p>You need Linux, Podman or Docker with Compose, git, curl and jq.</p>
+        <p><a href={`${hub}/Substrate`}>Substrate on GitHub</a></p>
+      </div>
+      <Image src={substrate} alt="Substrate's desktop: the assistant's page beside Morphogen's map of the system" widths={[480, 900, 1440]} sizes="(max-width: 900px) 100vw, 60vw" />
+    </section>
+
+    <section class="desk">
+      <div>
+        <h2>One desktop for all of it</h2>
+        <p><b>Viewspace</b> opens agents' views and ordinary web programs side by side, in one page behind one sign-in.</p>
+        <p><a href={`${hub}/Viewspace`}>Viewspace on GitHub</a></p>
+      </div>
+    </section>
+
+    <section class="lab">
+      <h2>The failures are published too</h2>
+      <p>Experiments are written down before they run, with the result that would prove them wrong. Read what held, and what did not.</p>
+      <p class="go"><a class="main" href="/research/">Read the research</a></p>
+    </section>
+  </main>
+
+  <footer><b>Open Replicant</b><span>Open source, under Apache-2.0 and MIT</span><a href={hub}>GitHub</a></footer>
+</Page>
+<script>import { eye } from '../eye.js'; eye(document.getElementById('eye'));</script>

@@ -1,7 +1,8 @@
 import { defineConfig } from 'astro/config';
-import alpinejs from '@astrojs/alpinejs';
-// https://astro.build/config
+// pages of the site before this one, so that links to them still lead somewhere
+const gone = ['about', 'product', 'services', 'saas', 'contribute', 'fund', 'onepage'];
 export default defineConfig({
+  site: 'https://openreplicant.com',
   output: 'static',
-  integrations: [alpinejs()],
+  redirects: Object.fromEntries(gone.map((p) => [`/${p}`, '/'])),
 });
