@@ -1,7 +1,7 @@
 {
   "name": "website-openreplicant",
   "version": "0.1.0",
-  "description": "Open Replicant website — open source AI product, consulting, and SaaS",
+  "description": "openreplicant.com",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,9 +14,8 @@
     "build:research": "sh research/build.sh dist/research"
   },
   "dependencies": {
-    "@astrojs/alpinejs": "1.0.0",
-    "alpinejs": "3.17.5",
-    "astro": "7.4.11",
-    "js-yaml": "^4.1.0"
+    "@fontsource-variable/bodoni-moda": "6.0.1",
+    "@fontsource-variable/instrument-sans": "6.0.1",
+    "astro": "7.4.11"
   }
 }
